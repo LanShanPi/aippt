@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "FangSong", serif;
+  background: linear-gradient(to bottom, #f5f0e6, #e8e1d5);
+  background-image: url('mountain-footer-pattern.png'); /* 山水底纹图（可选） */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% auto;
+}
+
+.container {
+  max-width: 90%;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: bold;
+  color: #5a3e2b; /* 深棕色 */
+  font-family: "SimSun", serif;
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.content-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #d9c5a8; /* 浅棕色容器 */
+  border-radius: 16px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.text-list li {
+  font-size: 20px;
+  color: #4b2e1f;
+  margin-bottom: 24px;
+  padding-left: 28px;
+  position: relative;
+}
+
+.text-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #4b2e1f;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.illustration {
+  width: 320px;
+  margin-left: 40px;
+  flex-shrink: 0;
+  border: 2px solid #5a3e2b; /* 深棕色边框装裱 */
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f2eee8;
+}
+
+.illustration img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

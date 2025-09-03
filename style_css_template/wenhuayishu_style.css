@@ -1,0 +1,206 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素设置，使用固定px单位 */
+html {
+  font-size: 16px; /* 固定基准值，不再动态修改 */
+  overflow: hidden;
+}
+
+/* 背景渐变 + 全局字体 - 固定宽高 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #E8E5FF 0%, #F0F0FF 25%, #F8FAFF 50%, #E0F2FF 75%, #D0E8FF 100%);
+  color: #000;
+  position: relative;
+  width: 900px; /* 固定宽度 */
+  height: 530px; /* 固定高度 */
+  overflow: hidden;
+  transition: transform 0.3s ease; /* 添加平滑过渡效果 */
+}
+
+/* 右上角珍珠黄球装饰 - 基于基准尺寸调整 */
+body::before {
+  content: '';
+  position: absolute;
+  top: 53px; /* 10% of 530px */
+  right: 108px; /* 12% of 900px */
+  width: 64px; /* 基于基准尺寸调整 */
+  height: 64px;
+  background: radial-gradient(circle at 30% 30%, #FFF8E1 0%, #F5E6A8 30%, #E8D5A0 60%, #D4C49A 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 6px 20px rgba(212, 196, 154, 0.2),
+    inset -8px -8px 16px rgba(212, 196, 154, 0.15),
+    inset 8px 8px 16px rgba(255, 255, 255, 0.6);
+  z-index: 1;
+}
+
+/* 珍珠球的柔和高光效果 - 基于基准尺寸调整 */
+body::after {
+  content: '';
+  position: absolute;
+  top: 64px; /* 12% of 530px */
+  right: 122px; /* 13.5% of 900px */
+  width: 19px; /* 基于基准尺寸调整 */
+  height: 19px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.2) 70%, transparent 100%);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* 左下角装饰元素 - 基于基准尺寸调整 */
+.ppt-wrapper::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 213px; /* 基于基准尺寸调整 */
+  height: 213px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 0 213px 0 0;
+  z-index: 1;
+}
+
+/* 主容器 - 固定宽高 */
+.ppt-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 530px; /* 固定高度 */
+  padding: 16px 32px; /* 基于基准尺寸调整：60px→64px, 80px→85px */
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+/* 内容区域 */
+.ppt-content {
+  width: 731px; /* 基于基准尺寸调整 */
+  max-width: 731px;
+}
+
+/* 标题 - 基于基准尺寸调整 */
+.ppt-title {
+  font-size: 32px; /* 基于基准尺寸调整 */
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 24px; /* 基于基准尺寸调整 */
+  text-align: center;
+}
+
+/* 正文主区 - 基于基准尺寸调整 */
+.ppt-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px; /* 基于基准尺寸调整 */
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 26px; /* 基于基准尺寸调整 */
+  padding: 16px; /* 基于基准尺寸调整 */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+/* 列表容器（左侧） */
+.ppt-list {
+  flex: 1;
+  max-width: 533px; /* 基于基准尺寸调整 */
+}
+
+/* 每一项 - 基于基准尺寸调整 */
+.ppt-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px; /* 基于基准尺寸调整 */
+  gap: 12px; /* 基于基准尺寸调整 */
+}
+
+.ppt-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 序号方块 - 基于基准尺寸调整 */
+.item-badge {
+  background: linear-gradient(135deg, #B8A9E8 0%, #D3C6F3 100%);
+  color: #ffffff;
+  font-weight: bold;
+  width: 47px; /* 基于基准尺寸调整 */
+  height: 47px;
+  border-radius: 13px; /* 基于基准尺寸调整 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 17px; /* 基于基准尺寸调整 */
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(184, 169, 232, 0.3);
+}
+
+/* 文字内容 - 基于基准尺寸调整 */
+.item-text {
+  flex: 1;
+  padding-top: 2px;
+  font-size: 17px; /* 基于基准尺寸调整 */
+  color: #2d3748;
+  line-height: 1.6;
+}
+
+.item-text .main-text {
+  font-size: 19px; /* 基于基准尺寸调整 */
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.item-text .sub-text {
+  font-size: 15px; /* 基于基准尺寸调整 */
+  color: #718096;
+  line-height: 1.5;
+}
+
+/* 图片区域（右侧） - 基于基准尺寸调整 */
+.ppt-image-section {
+  flex-shrink: 0;
+  width: 341px; /* 基于基准尺寸调整 */
+  height: 341px;
+  position: relative;
+}
+
+.ppt-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #9F7AEA 0%, #B794F6 50%, #D6BCFA 100%);
+  border-radius: 21px; /* 基于基准尺寸调整 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 19px; /* 基于基准尺寸调整 */
+  font-weight: 500;
+  box-shadow: 0 12px 24px rgba(159, 122, 234, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.ppt-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 21px; /* 基于基准尺寸调整 */
+}
+
+/* 图片占位符文字 - 基于基准尺寸调整 */
+.placeholder-text {
+  position: absolute;
+  z-index: 2;
+  font-size: 19px; /* 基于基准尺寸调整 */
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}

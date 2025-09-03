@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "微软雅黑", sans-serif;
+  overflow: hidden;
+}
+
+body {
+  background-image: url('https://oss.5rs.me/oss/spider/image/jpg/71a3469671264fc28546fff1174df53a.jpg');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-origin: border-box;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-area {
+  width: 90%;
+  height: 80%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.ppt-title {
+  font-size: calc(2rem + 1vw);
+  color: rgba(51,51,51,0.9);
+  margin-bottom: 2vh;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  gap: 2rem;
+}
+
+.text-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ppt-content {
+  list-style-type: disc;
+  padding-left: 2rem;
+}
+
+.ppt-content li {
+  font-size: calc(1.2rem + 0.5vw);
+  color: rgba(51,51,51,0.85);
+  margin-bottom: 1.5vh;
+  line-height: 1.6;
+}
+
+.ppt-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ppt-image-container img {
+  width: auto;
+  height: auto;
+  max-width: 40vw;
+  max-height: 50vh;
+  min-width: 300px;
+  border-radius: 1vh;
+  box-shadow: 0 2vh 4vh rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.9);
+  padding: 1vh;
+}
+
+/* 响应式设计 - 小屏幕设备 */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+  
+  .ppt-title {
+    font-size: 2rem;
+  }
+  
+  .ppt-content li {
+    font-size: 1.4rem;
+  }
+}
+
+/* 超小屏幕设备 */
+@media (max-width: 480px) {
+  .card-area {
+    padding: 1rem;
+  }
+  
+  .ppt-title {
+    font-size: 1.8rem;
+  }
+  
+  .ppt-content li {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+}

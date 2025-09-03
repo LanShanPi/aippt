@@ -1,0 +1,90 @@
+<!--
+ * @Author: wujianjian
+ * @Date: 2025-07-29 22:10:40
+ * @LastEditors: wujianjian
+ * @LastEditTime: 2025-07-31 15:49:02
+ * @Description: 自适应iframe内部页面，支持宽高动态变化
+-->
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>水墨风PPT单页展示</title>
+  <link rel="stylesheet" href="css_file_url">
+</head>
+
+<body>
+  <div class="container">
+    <div class="title">标题信息展示区域内容</div>
+
+    <div class="content-area">
+      <ul class="text-list">
+        <li data-index="01">正文内容信息展示区域内容</li>
+        <li data-index="02">正文内容信息展示区域内容</li>
+        <li data-index="03">正文内容信息展示区域内容</li>
+        <li data-index="04">正文内容信息展示区域内容</li>
+      </ul>
+
+      <div class="illustration">
+        <img src="flower-bird-illustration.png" alt="花鸟插画" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 原始设计尺寸（基准尺寸）
+    const BASE_WIDTH = 900;
+    const BASE_HEIGHT = 530;
+    const TARGET_ASPECT_RATIO = 1.7;
+
+    function adjustToContainer() {
+      const containerWidth = window.innerWidth;
+      const containerHeight = window.innerHeight;
+
+      // 计算缩放比例（因宽高比固定，单一比例即可）
+      const scaleRatio = containerWidth / BASE_WIDTH;
+
+      // 获取主容器元素
+      const bodyElement = document.body;
+
+      // 修复偏移问题：使用绝对定位和transform居中
+      bodyElement.style.position = 'absolute';
+      bodyElement.style.left = '50%';
+      bodyElement.style.top = '50%';
+      bodyElement.style.transform = `translate(-50%, -50%) scale(${scaleRatio})`;
+      bodyElement.style.transformOrigin = 'center center';
+
+      // 保持原始尺寸作为占位，确保位移计算准确
+      bodyElement.style.width = `${BASE_WIDTH}px`;
+      bodyElement.style.height = `${BASE_HEIGHT}px`;
+
+      // 容器样式确保居中基准
+      document.documentElement.style.position = 'relative';
+      document.documentElement.style.width = `${containerWidth}px`;
+      document.documentElement.style.height = `${containerHeight}px`;
+      document.documentElement.style.overflow = 'hidden';
+
+      console.log(`缩放比例: ${scaleRatio.toFixed(4)}`);
+    }
+
+    // 初始化与事件监听（保持不变）
+    adjustToContainer();
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(adjustToContainer, 20);
+    });
+
+    window.addEventListener('load', adjustToContainer);
+    window.addEventListener('message', (event) => {
+      if(event.data.type === 'resize') {
+        adjustToContainer();
+      }
+    });
+  </script>
+</body>
+
+</html>

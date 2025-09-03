@@ -1,0 +1,101 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素设置，使用固定px单位 */
+html {
+  font-size: 16px; /* 固定基准值，不再动态修改 */
+  overflow: hidden;
+}
+
+/* 页面容器 - 固定宽高 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #fbe7f0 0%, #dceaff 100%);
+  position: relative;
+  width: 900px; /* 固定宽度 */
+  height: 530px; /* 固定高度 */
+  overflow: hidden;
+  transition: transform 0.3s ease; /* 添加平滑过渡效果 */
+}
+
+.container {
+  width: 810px; /* 90% of 900px */
+  margin: 64px auto; /* 基于基准尺寸调整：60px→64px */
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 38px; /* 基于基准尺寸调整 */
+  font-weight: bold;
+  color: #000;
+  text-align: left;
+  margin-bottom: 42px; /* 基于基准尺寸调整 */
+}
+
+.content-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #e5d7f9;
+  border-radius: 17px; /* 基于基准尺寸调整 */
+  padding: 42px; /* 基于基准尺寸调整 */
+  box-sizing: border-box;
+}
+
+.text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.text-list li {
+  font-size: 19px; /* 基于基准尺寸调整 */
+  color: #000;
+  margin-bottom: 21px; /* 基于基准尺寸调整 */
+  padding-left: 30px; /* 基于基准尺寸调整 */
+  position: relative;
+}
+
+.text-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #6b408f;
+  font-size: 23px; /* 基于基准尺寸调整 */
+  line-height: 1;
+}
+
+.image-placeholder {
+  width: 341px; /* 基于基准尺寸调整 */
+  height: 234px; /* 基于基准尺寸调整 */
+  margin-left: 42px; /* 基于基准尺寸调整 */
+  background-color: #d4c0f2;
+  border-radius: 13px; /* 基于基准尺寸调整 */
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.film-stripes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 43px; /* 基于基准尺寸调整 */
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    white,
+    white 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.6;
+}

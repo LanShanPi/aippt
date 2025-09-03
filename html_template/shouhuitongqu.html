@@ -1,0 +1,91 @@
+<!--
+ * @Author: wujianjian
+ * @Date: 2025-07-30 15:48:44
+ * @LastEditors: wujianjian
+ * @LastEditTime: 2025-07-30 20:05:12
+ * @Description: 手绘童趣 - 自适应iframe内部页面，支持宽高动态变化
+-->
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>童趣手绘PPT</title>
+  <link rel="stylesheet" href="css_file_url" />
+</head>
+
+<body>
+  <div class="ppt-page">
+    <!-- 内容区域 -->
+    <div class="card-area">
+      <h1 class="ppt-title">🎉 标题信息展示区域内容</h1>
+      <div class="ppt-content-container">
+        <ul class="ppt-content">
+          <li>正文内容信息展示区域内容</li>
+          <li>正文内容信息展示区域内容</li>
+          <li>正文内容信息展示区域内容</li>
+          <li>正文内容信息展示区域内容</li>
+        </ul>
+        <div class="ppt-image-container">
+          <img src="https://oss.5rs.me/oss/spider/image/jpg/69d91d27fcfc4f45af98a3750d03867f.jpg" alt="童趣乐园" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 原始设计尺寸（基准尺寸）
+    const BASE_WIDTH = 900;
+    const BASE_HEIGHT = 530;
+    const TARGET_ASPECT_RATIO = 1.7;
+
+    function adjustToContainer() {
+      const containerWidth = window.innerWidth;
+      const containerHeight = window.innerHeight;
+
+      // 计算缩放比例（因宽高比固定，单一比例即可）
+      const scaleRatio = containerWidth / BASE_WIDTH;
+
+      // 获取主容器元素
+      const bodyElement = document.body;
+
+      // 修复偏移问题：使用绝对定位和transform居中
+      bodyElement.style.position = 'absolute';
+      bodyElement.style.left = '50%';
+      bodyElement.style.top = '50%';
+      bodyElement.style.transform = `translate(-50%, -50%) scale(${scaleRatio})`;
+      bodyElement.style.transformOrigin = 'center center';
+
+      // 保持原始尺寸作为占位，确保位移计算准确
+      bodyElement.style.width = `${BASE_WIDTH}px`;
+      bodyElement.style.height = `${BASE_HEIGHT}px`;
+
+      // 容器样式确保居中基准
+      document.documentElement.style.position = 'relative';
+      document.documentElement.style.width = `${containerWidth}px`;
+      document.documentElement.style.height = `${containerHeight}px`;
+      document.documentElement.style.overflow = 'hidden';
+
+      console.log(`缩放比例: ${scaleRatio.toFixed(4)}`);
+    }
+
+    // 初始化与事件监听（保持不变）
+    adjustToContainer();
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(adjustToContainer, 20);
+    });
+
+    window.addEventListener('load', adjustToContainer);
+    window.addEventListener('message', (event) => {
+      if(event.data.type === 'resize') {
+        adjustToContainer();
+      }
+    });
+  </script>
+</body>
+
+</html>

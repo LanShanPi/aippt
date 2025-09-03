@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "FangSong", serif;
+  background: linear-gradient(to bottom right, #f9f6f1, #e8e3db);
+  background-image: url('mountain-pattern.png'); /* 山水纹理图片可选 */
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: cover;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 90%;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: bold;
+  color: #000;
+  font-family: "SimSun", serif;
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.content-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  backdrop-filter: blur(2px);
+}
+
+.text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.text-list li {
+  font-size: 20px;
+  color: #222;
+  margin-bottom: 24px;
+  padding-left: 40px;
+  position: relative;
+  font-family: "FangSong", serif;
+}
+
+.text-list li::before {
+  content: attr(data-index);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  background-color: #b22222;
+  color: #fff;
+  text-align: center;
+  line-height: 28px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: "SimSun", serif;
+}
+
+.illustration {
+  width: 300px;
+  height: auto;
+  margin-left: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* 装饰：左下角荷花与小鱼 */
+.decoration-lower-left {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  width: 100px;
+  opacity: 0.6;
+}
+
+/* 装饰：右上角竹叶 */
+.decoration-upper-right {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  width: 80px;
+  opacity: 0.4;
+}

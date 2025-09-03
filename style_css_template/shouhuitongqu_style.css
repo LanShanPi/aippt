@@ -1,0 +1,103 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素设置，使用固定px单位 */
+html {
+  font-size: 16px; /* 固定基准值，不再动态修改 */
+  overflow: hidden;
+}
+
+/* 页面容器 - 固定宽高 */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #a8d0f0, #f8e1f4);
+  font-family: 'Comic Sans MS', 'Segoe UI', 'Arial Rounded MT Bold', sans-serif;
+  font-style: normal;
+  position: relative;
+  width: 900px; /* 固定宽度 */
+  height: 530px; /* 固定高度 */
+  overflow: hidden;
+  transition: transform 0.3s ease; /* 添加平滑过渡效果 */
+  background-image: url('https://oss.5rs.me/oss/uploadfe/png/2b8a1e9c68e5638ffacb78acb75776c3.png');
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 100%;
+}
+
+.ppt-page {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 内容卡片 */
+.card-area {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* 标题 */
+.ppt-title {
+  font-size: 42px; /* 基于基准尺寸调整 */
+  color: #ff69b4;
+  text-align: center;
+  margin-bottom: 32px; /* 基于基准尺寸调整 */
+  text-shadow: 2px 2px #fff;
+  font-style: normal;
+  font-weight: bold;
+}
+
+.ppt-content-container {
+  width: 100%;
+  height: 100%;
+  position:relative;
+}
+
+.ppt-content {
+  width: 360px;
+  height: 360px;
+  list-style: none;
+  font-size: 14px; /* 基于基准尺寸调整 */
+  color: #333;
+  font-style: normal;
+  position: absolute;
+  left: 100px;
+  top: 10px;
+}
+
+
+
+.ppt-content li {
+  position: relative;
+  padding-left: 2.4em;
+  margin-bottom: 13px; /* 基于基准尺寸调整 */
+}
+
+/* 图片容器 */
+.ppt-image-container {
+  text-align: center;
+}
+
+.ppt-image-container img {
+  position: absolute;
+  right: 110px;
+  top: 10px;
+  width: 320px;
+  height: 360px;
+  border-radius: 22px; /* 基于基准尺寸调整 */
+}
+
+
+
+
+
+
+

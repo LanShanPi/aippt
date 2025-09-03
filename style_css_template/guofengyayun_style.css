@@ -1,0 +1,111 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素设置，使用固定px单位 */
+html {
+  font-size: 16px; /* 固定基准值，不再动态修改 */
+  overflow: hidden;
+}
+
+/* 页面容器 - 固定宽高 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "FangSong", serif;
+  background: linear-gradient(to bottom right, #f9f6f1, #e8e3db);
+  background-image: url('https://oss.5rs.me/oss/uploadfe/png/bdf18693674364a06e18bd30afbf2cd0.png'); /* 山水纹理图片可选 */
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: cover;
+  position: relative;
+  width: 900px; /* 固定宽度 */
+  height: 530px; /* 固定高度 */
+  overflow: hidden;
+  transition: transform 0.3s ease; /* 添加平滑过渡效果 */
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.title {
+  font-size: 38px; /* 基于基准尺寸调整 */
+  font-weight: bold;
+  color: #000;
+  font-family: "SimSun", serif;
+  text-align: left;
+  padding:16px;
+  padding-left: 72px;
+}
+
+.content-area {
+  width:746px;
+  height:423px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 17px; /* 基于基准尺寸调整 */
+  box-sizing: border-box;
+  backdrop-filter: blur(2px);
+  margin-left: 72px;
+  padding:32px;
+}
+
+.text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.text-list li {
+  font-size: 21px; /* 基于基准尺寸调整 */
+  color: #222;
+  margin-bottom: 18px; /* 基于基准尺寸调整 */
+  padding-left: 42px;
+  position: relative;
+  font-family: "FangSong", serif;
+}
+
+.text-list li::before {
+  content: attr(data-index);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 30px; /* 基于基准尺寸调整 */
+  height: 30px; /* 基于基准尺寸调整 */
+  background-color: #b22222;
+  color: #fff;
+  text-align: center;
+  line-height: 30px; /* 基于基准尺寸调整 */
+  border-radius: 4px;
+  font-size: 15px; /* 基于基准尺寸调整 */
+  font-weight: bold;
+  font-family: "SimSun", serif;
+}
+
+.illustration {
+  width: 260px; /* 基于基准尺寸调整 */
+  height: 360px; /* 基于基准尺寸调整 */
+  margin-left: 22px; /* 基于基准尺寸调整 */
+  flex-shrink: 0;
+  border-radius: 8px; /* 基于基准尺寸调整 */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

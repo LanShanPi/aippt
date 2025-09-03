@@ -1,0 +1,116 @@
+<!--
+ * @Author: wujianjian
+ * @Date: 2025-07-29 22:10:40
+ * @LastEditors: wujianjian
+ * @LastEditTime: 2025-07-30 14:20:36
+ * @Description: 自适应iframe内部页面，支持宽高动态变化
+-->
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>自适应iframe内容页</title>
+  <link rel="stylesheet" href="css_file_url">
+</head>
+
+<body>
+  <div class="body-container">
+    <div class="container">
+      <!-- 标题区域 -->
+      <div class="title-section">
+        <div class="title-icon"></div>
+        <h1 class="title">自适应内容展示</h1>
+      </div>
+
+      <!-- 主内容区域 -->
+      <div class="content-box">
+        <!-- 文本内容区域 -->
+        <div class="text-section">
+          <div class="text-item">
+            <div class="bullet-point"></div>
+            <div class="text-content">这是一段自适应文本内容，会根据iframe容器大小自动调整</div>
+          </div>
+
+          <div class="text-item">
+            <div class="bullet-point"></div>
+            <div class="text-content">内容会保持良好的可读性，无论容器尺寸如何变化</div>
+          </div>
+
+          <div class="text-item">
+            <div class="bullet-point"></div>
+            <div class="text-content">布局会根据宽高比自动切换水平或垂直模式</div>
+          </div>
+
+          <div class="text-item">
+            <div class="bullet-point"></div>
+            <div class="text-content">所有元素都使用相对单位，确保等比例缩放效果</div>
+          </div>
+        </div>
+
+        <!-- 图片区域 -->
+        <div class="image-section">
+          <div class="image-container">
+            <img src="https://oss.5rs.me/oss/spider/image/jpg/69d91d27fcfc4f45af98a3750d03867f.jpg" alt="自适应图片">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 原始设计尺寸（基准尺寸）
+    const BASE_WIDTH = 900;
+    const BASE_HEIGHT = 530;
+    const TARGET_ASPECT_RATIO = 1.7;
+
+    function adjustToContainer() {
+      const containerWidth = window.innerWidth;
+      const containerHeight = window.innerHeight;
+
+      // 计算缩放比例（因宽高比固定，单一比例即可）
+      const scaleRatio = containerWidth / BASE_WIDTH;
+
+      // 获取主容器元素
+      const bodyContainer = document.querySelector('.body-container');
+
+      // 修复偏移问题：使用绝对定位和transform居中
+      bodyContainer.style.position = 'absolute';
+      bodyContainer.style.left = '50%';
+      bodyContainer.style.top = '50%';
+      bodyContainer.style.transform = `translate(-50%, -50%) scale(${scaleRatio})`;
+      bodyContainer.style.transformOrigin = 'center center';
+
+      // 保持原始尺寸作为占位，确保位移计算准确
+      bodyContainer.style.width = `${BASE_WIDTH}px`;
+      bodyContainer.style.height = `${BASE_HEIGHT}px`;
+
+      // 容器样式确保居中基准
+      document.body.style.position = 'relative';
+      document.body.style.width = `${containerWidth}px`;
+      document.body.style.height = `${containerHeight}px`;
+      document.body.style.overflow = 'hidden';
+
+      console.log(`缩放比例: ${scaleRatio.toFixed(4)}`);
+    }
+
+    // 初始化与事件监听（保持不变）
+    adjustToContainer();
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(adjustToContainer, 20);
+    });
+
+    window.addEventListener('load', adjustToContainer);
+    window.addEventListener('message', (event) => {
+      if(event.data.type === 'resize') {
+        adjustToContainer();
+      }
+    });
+  </script>
+</body>
+
+</html>

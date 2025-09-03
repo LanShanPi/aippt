@@ -1,0 +1,94 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根元素设置，使用固定px单位 */
+html {
+  font-size: 16px; /* 固定基准值，不再动态修改 */
+  overflow: hidden;
+}
+
+/* 页面容器 - 固定宽高 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "FangSong", serif;
+  background: linear-gradient(to bottom, #f5f0e6, #e8e1d5);
+  background-image: url('https://oss.5rs.me/oss/uploadfe/png/ed2ffea02e18c8658519ca8f066aed9d.png'); /* 山水底纹图（可选） */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% auto;
+  position: relative;
+  width: 900px; /* 固定宽度 */
+  height: 530px; /* 固定高度 */
+  overflow: hidden;
+  transition: transform 0.3s ease; /* 添加平滑过渡效果 */
+}
+
+.container {
+  width: 810px; /* 90% of 900px */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.title {
+  padding:16px;
+  font-size: 32px; /* 基于基准尺寸调整 */
+  font-weight: bold;
+  color: #5a3e2b; /* 深棕色 */
+  font-family: "SimSun", serif;
+  text-align: left;
+}
+
+.content-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 17px; /* 基于基准尺寸调整 */
+  padding: 16px; /* 基于基准尺寸调整 */
+  box-sizing: border-box;
+}
+
+.text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.text-list li {
+  font-size: 21px; /* 基于基准尺寸调整 */
+  color: #4b2e1f;
+  margin-bottom: 16px; /* 基于基准尺寸调整 */
+  padding-left: 30px; /* 基于基准尺寸调整 */
+  position: relative;
+}
+
+.text-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #4b2e1f;
+  font-size: 23px; /* 基于基准尺寸调整 */
+  line-height: 1;
+}
+
+.illustration {
+  width: 260px; /* 基于基准尺寸调整 */
+  height: 400px; /* 基于基准尺寸调整 */
+  margin-left: 42px; /* 基于基准尺寸调整 */
+  flex-shrink: 0;
+  border: 2px solid #5a3e2b; /* 深棕色边框装裱 */
+  overflow: hidden;
+}
+
+.illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
